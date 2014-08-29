@@ -1,0 +1,188 @@
+<?php
+use Baum\Node;
+
+/**
+* Project
+*/
+class Project extends \Baum\Node {
+
+  /**
+   * Table name.
+   *
+   * @var string
+   */
+  protected $table = 'projects';
+
+  //////////////////////////////////////////////////////////////////////////////
+
+  //
+  // Below come the default values for Baum's own Nested Set implementation
+  // column names.
+  //
+  // You may uncomment and modify the following fields at your own will, provided
+  // they match *exactly* those provided in the migration.
+  //
+  // If you don't plan on modifying any of these you can safely remove them.
+  //
+
+  // /**
+  //  * Column name which stores reference to parent's node.
+  //  *
+  //  * @var string
+  //  */
+  // protected $parentColumn = 'parent_id';
+
+  // /**
+  //  * Column name for the left index.
+  //  *
+  //  * @var string
+  //  */
+  // protected $leftColumn = 'lft';
+
+  // /**
+  //  * Column name for the right index.
+  //  *
+  //  * @var string
+  //  */
+  // protected $rightColumn = 'rgt';
+
+  // /**
+  //  * Column name for the depth field.
+  //  *
+  //  * @var string
+  //  */
+  // protected $depthColumn = 'depth';
+
+  // /**
+  //  * Column to perform the default sorting
+  //  *
+  //  * @var string
+  //  */
+  // protected $orderColumn = null;
+
+  // /**
+  // * With Baum, all NestedSet-related fields are guarded from mass-assignment
+  // * by default.
+  // *
+  // * @var array
+  // */
+  // protected $guarded = array('id', 'parent_id', 'lft', 'rgt', 'depth');
+
+  //
+  // This is to support "scoping" which may allow to have multiple nested
+  // set trees in the same database table.
+  //
+  // You should provide here the column names which should restrict Nested
+  // Set queries. f.ex: company_id, etc.
+  //
+
+  // /**
+  //  * Columns which restrict what we consider our Nested Set list
+  //  *
+  //  * @var array
+  //  */
+  // protected $scoped = array();
+
+  //////////////////////////////////////////////////////////////////////////////
+
+  //
+  // Baum makes available two model events to application developers:
+  //
+  // 1. `moving`: fired *before* the a node movement operation is performed.
+  //
+  // 2. `moved`: fired *after* a node movement operation has been performed.
+  //
+  // In the same way as Eloquent's model events, returning false from the
+  // `moving` event handler will halt the operation.
+  //
+  // Below is a sample `boot` method just for convenience, as an example of how
+  // one should hook into those events. This is the *recommended* way to hook
+  // into model events, as stated in the documentation. Please refer to the
+  // Laravel documentation for details.
+  //
+  // If you don't plan on using model events in your program you can safely
+  // remove all the commented code below.
+  //
+
+  // /**
+  //  * The "booting" method of the model.
+  //  *
+  //  * @return void
+  //  */
+  // protected static function boot() {
+  //   // Do not forget this!
+  //   parent::boot();
+
+  //   static::moving(function($node) {
+  //     // YOUR CODE HERE
+  //   });
+
+  //   static::moved(function($node) {
+  //     // YOUR CODE HERE
+  //   });
+  // }
+
+}
+
+
+
+
+
+/*
+
+
+-- phpMyAdmin SQL Dump
+-- version 3.5.2.2
+-- http://www.phpmyadmin.net
+--
+-- Host: 127.0.0.1
+-- Generation Time: Jul 07, 2014 at 09:14 PM
+-- Server version: 5.5.27
+-- PHP Version: 5.4.7
+
+SET SQL_MODE="NO_AUTO_VALUE_ON_ZERO";
+SET time_zone = "+00:00";
+
+--
+-- Database: `tusker`
+	--
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `projects`
+	--
+
+CREATE TABLE IF NOT EXISTS `projects` (
+	`id` int(10) unsigned NOT NULL AUTO_INCREMENT,
+  `proj_id` int(11) NOT NULL,
+  `user_id` int(10) NOT NULL,
+  `parent_id` int(11) DEFAULT NULL,
+  `lft` int(11) DEFAULT NULL,
+  `rgt` int(11) DEFAULT NULL,
+  `depth` int(11) DEFAULT NULL,
+  `name` text COLLATE utf8_unicode_ci NOT NULL,
+  `created_at` timestamp NOT NULL DEFAULT '0000-00-00 00:00:00',
+  `updated_at` timestamp NOT NULL DEFAULT '0000-00-00 00:00:00',
+  PRIMARY KEY (`id`),
+  KEY `projects_parent_id_index` (`parent_id`),
+  KEY `projects_lft_index` (`lft`),
+  KEY `projects_rgt_index` (`rgt`)
+) ENGINE=InnoDB  DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci AUTO_INCREMENT=10 ;
+
+--
+-- Dumping data for table `projects`
+	--
+
+INSERT INTO `projects` (`id`, `proj_id`, `user_id`, `parent_id`, `lft`, `rgt`, `depth`, `name`, `created_at`, `updated_at`) VALUES
+(1, 0, 0, NULL, 1, 2, 0, 'TV & Home Theather', '2014-07-07 12:42:16', '2014-07-07 12:44:30'),
+(2, 0, 0, NULL, 3, 4, 0, 'Tablets & E-Readers', '2014-07-07 12:42:16', '2014-07-07 12:44:30'),
+(3, 0, 2, NULL, 5, 16, 0, 'Computers', '2014-07-07 12:42:16', '2014-07-07 12:44:30'),
+(4, 0, 0, 3, 6, 11, 1, 'Laptops', '2014-07-07 12:42:16', '2014-07-07 12:44:30'),
+(5, 0, 0, 4, 7, 8, 2, 'PC Laptops', '2014-07-07 12:42:16', '2014-07-07 12:44:30'),
+(6, 0, 0, 4, 9, 10, 2, 'Macbooks (Air/Pro)', '2014-07-07 12:42:16', '2014-07-07 12:44:30'),
+(7, 0, 0, 3, 12, 13, 1, 'Desktops', '2014-07-07 12:42:16', '2014-07-07 12:44:30'),
+(8, 0, 0, 3, 14, 15, 1, 'Monitors', '2014-07-07 12:42:16', '2014-07-07 12:44:30'),
+(9, 0, 0, NULL, 17, 18, 0, 'Cell Phones', '2014-07-07 12:42:17', '2014-07-07 12:44:30');
+
+*/
