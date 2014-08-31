@@ -12,11 +12,28 @@
 */
 
 
-Route::filter('auth.basic', function()
+/* API Test */
+Route::get('/authtest', array('before' => 'auth.basic', function()
 {
+    return "Ur're logged in, bro";
+}));
+
+/* API v1 */
+Route::group( array('prefix' => 'api/v1', 'before' => 'auth.basic'), function()
+{
+    /* Disable cookies for API Calls */
     Config::set('session.driver', 'array');
-    return Auth::onceBasic();
+
+    Route::resource('url', 'UrlController');
+
+    Route::get('/auth', array('before' => 'auth.basic', function()
+    {
+        return "Ur're logged in, bro 2";
+    }));
+
 });
+
+/* URLS for HTML app */
 
 Route::get('/', array("as" => "home", 'uses' => 'HomeController@showWelcome') );
 Route::get('home', array("as" => "home", 'uses' => 'HomeController@showWelcome') );
@@ -54,7 +71,6 @@ Route::get('projects', array( "as" => "projects", 'uses' => 'Projects@index'));
 /* Route Model Bindings */
 Route::model('todos', 'Todo');
 Route::model('projects', 'Project');
-
 
 
 

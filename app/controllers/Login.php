@@ -132,7 +132,7 @@ class Login extends BaseController {
             }
             else
             {
-                return Redirect::to('login')->with('message', Lang::get('messages.invalidLoginAttempt') );
+                return Redirect::to('login')->withInput(Input::except('password'))->with('message', Lang::get('messages.invalidLoginAttempt') );
             }
         }
     }

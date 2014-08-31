@@ -41,7 +41,8 @@ Route::filter('auth', function()
 
 Route::filter('auth.basic', function()
 {
-	return Auth::basic();
+    Config::set('session.driver', 'array'); /* disable cookies for API Calls */
+    return Auth::basic("email");
 });
 
 /*
